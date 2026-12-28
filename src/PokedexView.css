@@ -92,7 +92,7 @@
 
   grid-template-columns: repeat(
     auto-fit,
-    minmax(min(100%, 180px), 1fr)
+    minmax(min(100%, 180px), 180px)
   );
 
   gap: 10px;
