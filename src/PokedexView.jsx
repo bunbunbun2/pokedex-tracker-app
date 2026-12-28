@@ -120,7 +120,7 @@ function PokedexView() {
               {generation.name}
 
               <span className="pokedex-generation__progress">
-                {caughtCount} / {pokemon.length} Caught
+                {caughtCount} / {generation.end - generation.start + 1} Caught
               </span>
             </h2>
 
