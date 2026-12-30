@@ -4,8 +4,9 @@ import { usePokedex } from "./hooks/usePokedex.jsx";
 import { useCaught } from "./hooks/useCaught.jsx";
 import { generations } from "./utils/genUtils.js";
 
-import PokedexEntryCard from "./views/PokedexEntryCard.jsx";
+import PokemonGrid  from "./views/PokemonGrid.jsx";
 import "./PokedexView.css";
+import { NavBar } from "./views/NavBar.jsx";
 
 function PokedexView() {
   const { dex, loading, error } = usePokedex();
@@ -52,6 +53,7 @@ function PokedexView() {
 
   return (
     <div className="pokedex-container">
+      <NavBar />
 
       {/* Filters */}
       <div className="pokedex-filters">
@@ -115,38 +117,15 @@ function PokedexView() {
         );
 
         if (pokemon.length === 0) return null;
-
-        const caughtCount = pokemon.filter(
-          (entry) => caught.has(entry.entry_number)
-        ).length;
-
         return (
-          <section
-            key={generation.id}
-            className="pokedex-generation"
-          >
-            <h2 className="pokedex-generation__title">
-              {generation.name}
-
-              <span className="pokedex-generation__progress">
-                {caughtCount} / {generation.end - generation.start + 1} Caught
-              </span>
-            </h2>
-
-            <div className="pokedex-view">
-              {pokemon.map((entry) => (
-                <PokedexEntryCard
-                  key={entry.entry_number}
-                  number={entry.entry_number}
-                  name={entry.pokemon_species.name}
-                  sprite={`https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/${entry.entry_number}.png`}
-                  isCaught={caught.has(entry.entry_number)}
-                  onClick={() => toggleCaught(entry.entry_number)}
-                />
-              ))}
-            </div>
-          </section>
+          <PokemonGrid 
+          key={generation.id}
+          generation={generation} 
+          pokemon={pokemon} 
+          caught={caught} 
+          toggleCaught={toggleCaught}/>
         );
+        
       })}
 
     </div>

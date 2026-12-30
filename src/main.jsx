@@ -4,6 +4,7 @@ import { createBrowserRouter, RouterProvider } from "react-router";
 import './index.css';
 import App from './App.jsx';
 import PokedexView from './PokedexView.jsx';
+import { SetView } from './views/SetView.jsx';
 
 const router = createBrowserRouter([
   {
@@ -13,6 +14,10 @@ const router = createBrowserRouter([
   {
     path: "pokedex",
     element: <PokedexView />
+  },
+  {
+    path: "sets",
+    element: <SetView />
   }
 ]);
 

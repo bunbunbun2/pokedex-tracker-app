@@ -107,18 +107,3 @@
 }
 
 /* Pokemon grid */
-
-.pokedex-view {
-  display: grid;
-
-  grid-template-columns: repeat(
-    auto-fit,
-    minmax(min(100%, 180px), 180px)
-  );
-
-  gap: 10px;
-
-  width: 100%;
-  max-width: 940px;
-  margin: 0 auto;
-}
