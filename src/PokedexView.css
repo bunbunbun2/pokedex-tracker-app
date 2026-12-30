@@ -79,6 +79,27 @@
   border-bottom: 2px solid #e5e7eb;
 }
 
+.total-caught__title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+
+  margin-bottom: 16px;
+  padding-bottom: 10px;
+
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #1f2937;
+
+}
+
+.total-caught__progress {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #6b7280;
+}
+
 .pokedex-generation__progress {
   font-size: 0.875rem;
   font-weight: 500;

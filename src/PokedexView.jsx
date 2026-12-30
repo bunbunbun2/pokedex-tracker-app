@@ -97,6 +97,15 @@ function PokedexView() {
 
       </div>
 
+      {/* Total caught */} 
+      <div className="total-caught__container">
+        <h2 className="total-caught__title">Total Caught
+
+          <span className="total-caught__progress">{caught.size}/{dex.length} Caught</span>
+        </h2>
+        
+      </div>
+
       {/* Generation sections */}
       {visibleGenerations.map((generation) => {
         const pokemon = filteredDex.filter(

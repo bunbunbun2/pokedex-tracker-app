@@ -58,6 +58,10 @@
   transition: transform 0.2s ease;
 }
 
+.pokedex-entry__sprite.blur {
+  filter: blur(5px);
+}
+
 .pokedex-entry:hover .pokedex-entry__sprite {
   transform: scale(1.08);
 }

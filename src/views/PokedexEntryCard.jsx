@@ -18,12 +18,21 @@ export default function PokedexEntryCard({
       aria-label={`${name}, ${isCaught ? "caught" : "not caught"}`}
     >
       <div className="pokedex-entry__sprite-container">
-        <img
-          className="pokedex-entry__sprite"
-          src={sprite}
-          alt={`${name} sprite`}
-          loading="lazy"
-        />
+        {isCaught ? (
+          <img
+            className="pokedex-entry__sprite"
+            src={sprite}
+            alt={`${name} sprite`}
+            loading="lazy"
+          />
+        ): (
+          <img
+            className="pokedex-entry__sprite blur"
+            src={sprite}
+            alt={`${name} sprite`}
+            loading="lazy"
+          />
+        )}
       </div>
 
       <div className="pokedex-entry__info">
